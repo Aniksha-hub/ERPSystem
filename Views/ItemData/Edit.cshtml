@@ -1,0 +1,42 @@
+﻿@model ItemData
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Edit Item</h5>
+
+        <!-- 🔙 BACK (PREVIOUS PAGE) -->
+        <button type="button"
+                class="btn btn-sm btn-secondary"
+                onclick="history.back();">
+            ← Back
+        </button>
+    </div>
+
+    <form asp-action="Edit" method="post">
+
+        <div class="mb-3">
+            <label>Item Code</label>
+            <input asp-for="itemcode" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label>Item Name</label>
+            <input asp-for="itemname" class="form-control" required />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary">Update</button>
+
+            <!-- 🔙 CANCEL = PREVIOUS PAGE -->
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="history.back();">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+</div>
